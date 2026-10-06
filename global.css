@@ -1,0 +1,181 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+    /* Brand Colors extracted from globals.css */
+    --color-background: #F4F2EC;
+    --color-foreground: #0E0F0C;
+    
+    --color-primary: #D7FE47;
+    --color-primary-foreground: #0E0F0C;
+    
+    --color-secondary: #0E0F0C;
+    --color-secondary-foreground: #F4F2EC;
+    
+    --color-muted: #EBE8E0;
+    --color-muted-foreground: #8A8A82;
+    
+    --color-accent: #D7FE47;
+    --color-accent-foreground: #0E0F0C;
+    
+    --color-destructive: #FF5A1F;
+    --color-destructive-foreground: #FFFFFF;
+    
+    --color-card: #FFFFFF;
+    --color-card-foreground: #0E0F0C;
+    
+    --color-border: #E3E0D7;
+
+    /* Base Spacing Scale */
+    --spacing-0: 0px;
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-7: 28px;
+    --spacing-8: 32px;
+    --spacing-9: 36px;
+    --spacing-10: 40px;
+    --spacing-11: 44px;
+    --spacing-12: 48px;
+    --spacing-14: 56px;
+    --spacing-16: 64px;
+    --spacing-20: 80px;
+    --spacing-24: 96px;
+    --spacing-32: 128px;
+
+    /* Custom Border Radii */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-3xl: 28px;
+    --radius-4xl: 32px; /* Replaces the rounded-[2rem] arbitrary value */
+    --radius-full: 9999px;
+
+    /* Typography */
+    --font-sans: Inter;
+    --font-heading: Space Grotesk;
+}
+
+@layer components {
+    /* Layout & Containers */
+    .screen {
+        @apply flex-1 bg-background pb-32;
+    }
+
+    .header {
+        @apply px-6 pt-12 pb-6 flex-row items-center justify-between;
+    }
+
+    .header-centered {
+        @apply px-6 pt-12 pb-8 flex-col items-center;
+    }
+
+    .section {
+        @apply px-6 mb-8;
+    }
+
+    /* Typography Utilities */
+    .heading-1 {
+        @apply font-heading text-3xl font-bold text-foreground tracking-tight;
+    }
+
+    .heading-2 {
+        @apply font-heading text-2xl font-bold text-foreground tracking-tight;
+    }
+    
+    .heading-3 {
+        @apply font-heading text-[17px] font-bold text-foreground tracking-tight;
+    }
+
+    .label-overline {
+        @apply text-[11px] uppercase tracking-[0.2em] font-bold text-muted-foreground;
+    }
+
+    /* Cards */
+    .card {
+        @apply bg-card border border-border rounded-4xl p-6;
+    }
+
+    .card-secondary {
+        @apply bg-secondary rounded-4xl p-6;
+    }
+
+    .card-list-item {
+        @apply w-full flex-row items-center justify-between p-5 border-b border-border/50;
+    }
+
+    /* Buttons */
+    .btn-primary {
+        @apply w-full bg-primary rounded-2xl py-4 flex-row items-center justify-center gap-3 active:scale-95;
+    }
+
+    .btn-primary-text {
+        @apply text-primary-foreground font-heading font-bold text-lg;
+    }
+
+    .btn-destructive-ghost {
+        @apply w-full bg-destructive/10 rounded-2xl py-4 flex-row items-center justify-center gap-2 active:scale-95;
+    }
+
+    .btn-destructive-text {
+        @apply text-destructive font-bold text-sm;
+    }
+
+    .icon-btn {
+        @apply size-10 rounded-full bg-muted items-center justify-center active:bg-muted/80;
+    }
+
+    /* Bottom Navigation Bar */
+    .navbar-wrapper {
+        @apply absolute bottom-5 left-0 right-0 items-center justify-center z-30;
+    }
+
+    .navbar-pill {
+        @apply bg-foreground/95 rounded-full p-2 flex-row items-center gap-1 shadow-sm;
+    }
+
+    .nav-item {
+        @apply size-11 items-center justify-center rounded-full;
+    }
+
+    .nav-item-active {
+        @apply bg-primary rounded-full px-4 py-2.5 flex-row items-center gap-2;
+    }
+
+    .nav-icon {
+        @apply text-background/70;
+    }
+
+    .nav-icon-active {
+        @apply text-primary-foreground;
+    }
+
+    .nav-text-active {
+        @apply text-[12px] font-semibold tracking-tight text-primary-foreground;
+    }
+
+    .nav-fab {
+        @apply bg-background size-11 items-center justify-center rounded-full ml-1 active:scale-95;
+    }
+    
+    .nav-fab-icon {
+        @apply text-foreground;
+    }
+
+    /* Avatars */
+    .avatar-lg {
+        @apply size-28 rounded-full border-4 border-primary p-1.5;
+    }
+
+    .avatar-sm {
+        @apply size-10 rounded-full bg-muted overflow-hidden shrink-0;
+    }
+}
